@@ -5,10 +5,83 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>flipbook</title>
+    <style>
+      /* Page Indicator */
+      .page-indicator-container {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-size: 14px;
+        z-index: 1000;
+        font-weight: 500;
+      }
+    </style>
     <script type="module" crossorigin src="./assets/index-BpgPj50I.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-C4GAkjxB.css">
   </head>
   <body>
     <div id="app"></div>
+    
+    <!-- Page Indicator -->
+    <div class="page-indicator-container" id="pageIndicator" style="display: none;">
+      <span id="currentPage">1</span> / <span id="totalPages">0</span>
+    </div>
+
+    <script>
+      // Wait for PageFlip to be initialized
+      const maxWaitTime = 10000; // 10 seconds
+      const startTime = Date.now();
+      const checkInterval = setInterval(() => {
+        if (Date.now() - startTime > maxWaitTime) {
+          clearInterval(checkInterval);
+          console.warn('PageFlip not initialized within timeout');
+          return;
+        }
+
+        // Look for the pageFlip instance in window or global scope
+        const pageFlip = window.pageFlip || window.__pageFlip;
+        
+        if (!pageFlip) {
+          return; // Keep checking
+        }
+
+        clearInterval(checkInterval);
+        setupPageIndicator(pageFlip);
+      }, 100);
+
+      function setupPageIndicator(pageFlip) {
+        const indicatorContainer = document.getElementById('pageIndicator');
+        const currentPageEl = document.getElementById('currentPage');
+        const totalPagesEl = document.getElementById('totalPages');
+
+        // Update indicator
+        function updateIndicator() {
+          try {
+            const currentIndex = pageFlip.getCurrentPageIndex();
+            const totalPages = pageFlip.getPageCount();
+            
+            currentPageEl.textContent = currentIndex + 1;
+            totalPagesEl.textContent = totalPages;
+            indicatorContainer.style.display = 'block';
+          } catch (error) {
+            console.warn('Error updating page indicator:', error);
+          }
+        }
+
+        // Listen for page changes
+        if (pageFlip.on) {
+          pageFlip.on('flip', updateIndicator);
+          pageFlip.on('changeOrientation', updateIndicator);
+        }
+
+        // Initial update
+        setTimeout(updateIndicator, 500);
+      }
+    </script>
   </body>
 </html>
