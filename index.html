@@ -3,12 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>flipbook</title>
-    <script type="module" crossorigin src="./assets/index-BpgPj50I.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C4GAkjxB.css">
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" class="app-container">
+      <!-- Cover Menu -->
+      <div id="cover-menu" class="cover-menu">
+        <div class="cover-content">
+          <button id="open-menu-btn" class="open-menu-btn">Buka Menu</button>
+        </div>
+      </div>
+
+      <!-- Main Flipbook Container -->
+      <div id="flipbook-wrapper" class="flipbook-wrapper hidden">
+        <!-- Top Control Bar -->
+        <div class="control-bar top-bar">
+          <div class="page-indicator">
+            <span id="current-page">1</span> / <span id="total-pages">0</span>
+          </div>
+        </div>
+
+        <!-- Flipbook Viewer -->
+        <div id="book-container" class="book-container">
+          <div id="book" class="book"></div>
+
+          <!-- Navigation Buttons -->
+          <button id="prev-btn" class="nav-btn prev-btn" aria-label="Previous Page">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="next-btn" class="nav-btn next-btn" aria-label="Next Page">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Control Bar -->
+        <div class="control-bar bottom-bar">
+          <div class="zoom-controls">
+            <button id="zoom-out-btn" class="zoom-btn" aria-label="Zoom Out" title="Zoom Out">−</button>
+            <span id="zoom-level" class="zoom-level">100%</span>
+            <button id="zoom-in-btn" class="zoom-btn" aria-label="Zoom In" title="Zoom In">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      // Set up PDF.js worker
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+
+    <script src="./script.js"></script>
   </body>
 </html>
